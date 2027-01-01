@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Private databases and backups
+data/
+*.db
+*.db-wal
+*.db-shm
+backup/
+
+# AI models
+*.gguf
+*.bin
+models/
+
+# Secrets and certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
