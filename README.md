@@ -56,8 +56,8 @@ Local Setup
 
 1. Clone the repository
 
-git clone https://github.com/praneeshdeeba-lgtm/OPEN-VISION-?tab=readme-ov-file
-cd OPEN-VISION
+git clone https://github.com/praneeshdeeba-lgtm/OPEN-VISION-
+cd OPEN-VISION-
 
 
 2. Start the local AI model server
