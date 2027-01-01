@@ -1,1 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPEN VISION | Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#e8f4ff;font-family:Arial,sans-serif;padding:24px}
+main{max-width:850px;margin:35px auto}
+h1{color:#70e8ee;letter-spacing:2px}
+.card{background:#111b2b;border:1px solid #263b50;border-radius:14px;padding:22px;margin:18px 0}
+input{display:block;width:100%;padding:13px;margin:12px 0;background:#080f1d;color:white;border:1px solid #34506b;border-radius:7px}
+button{padding:10px 16px;border:0;border-radius:7px;cursor:pointer;font-weight:bold;margin:5px}
+.primary{background:#70e8ee;color:#06121c}
+.approve{background:#174d3b;color:#a7ffce}
+.reject{background:#542b35;color:#ffb7c2}
+small,.muted{color:#9aafc4}
+.account{border-top:1px solid #314258;padding:16px 0}
+#message{color:#f1c879;white-space:pre-wrap}
+a{color:#70e8ee}
+</style>
+</head>
+<body>
+<main>
+<h1>OPEN VISION</h1>
+<p class="muted">Administrator Control Centre</p>
 
+<section class="card" id="loginBox">
+<h2>Administrator Login</h2>
+<form id="loginForm">
+<input name="username" value="admin" required placeholder="Username">
+<input name="password" type="password" required placeholder="Password">
+<button class="primary">LOGIN</button>
+</form>
+</section>
+
+<section class="card" id="dashboard" hidden>
+<h2>Pending Registrations</h2>
+<p class="muted">Review accounts before granting NOVA access.</p>
+<button class="primary" onclick="loadPending()">REFRESH</button>
+<button onclick="logout()">LOG OUT</button>
+<div id="accounts">Loading...</div>
+</section>
+
+<p id="message"></p>
+<p><a href="/">← Back to OPEN VISION</a></p>
+</main>
+
+<script>
+const msg=document.getElementById('message');
+
+async function api(url,options={}){
+ const r=await fetch(url,{
+  credentials:'same-origin',
+  ...options,
+  headers:{'Content-Type':'application/json',...(options.headers||{})}
+ });
+ const d=await r.json();
+ if(!r.ok)throw new Error(d.error||'Request failed');
+ return d;
+}
+
+document.getElementById('loginForm').onsubmit=async e=>{
+ e.preventDefault();
+ const f=new FormData(e.target);
+ try{
+  await api('/api/admin/login',{method:'POST',body:JSON.stringify({
+   username:f.get('username'),password:f.get('password')
+  })});
+  msg.textContent='Administrator login successful.';
+  showDashboard();
+ }catch(err){msg.textContent=err.message}
+};
+
+async function showDashboard(){
+ document.getElementById('loginBox').hidden=true;
+ document.getElementById('dashboard').hidden=false;
+ await loadPending();
+}
+
+async function loadPending(){
+ const box=document.getElementById('accounts');
+ box.textContent='Loading registrations...';
+ try{
+  const users=await api('/api/admin/pending');
+  box.replaceChildren();
+  if(!users.length){
+   box.textContent='No pending registrations.';
+   return;
+  }
+  users.forEach(u=>{
+   const item=document.createElement('div');
+   item.className='account';
+   const title=document.createElement('h3');
+   title.textContent=u.username;
+   const email=document.createElement('p');
+   email.textContent=u.email;
+   const date=document.createElement('small');
+   date.textContent='Registered: '+u.created_at;
+   const approve=document.createElement('button');
+   approve.className='approve';
+   approve.textContent='APPROVE';
+   approve.onclick=()=>decide(u.id,'approve');
+   const reject=document.createElement('button');
+   reject.className='reject';
+   reject.textContent='REJECT';
+   reject.onclick=()=>decide(u.id,'reject');
+   item.append(title,email,date,document.createElement('br'),approve,reject);
+   box.append(item);
+  });
+ }catch(err){
+  box.textContent=err.message;
+ }
+}
+
+async function decide(id,decision){
+ if(!confirm('Are you sure you want to '+decision+' this account?'))return;
+ try{
+  const result=await api('/api/admin/decision',{
+   method:'POST',
+   body:JSON.stringify({user_id:id,decision})
+  });
+  msg.textContent=result.message;
+  await loadPending();
+ }catch(err){msg.textContent=err.message}
+}
+
+async function logout(){
+ try{await api('/api/logout',{method:'POST',body:'{}'})}catch(e){}
+ location.reload();
+}
+</script>
+</body>
+</html>
