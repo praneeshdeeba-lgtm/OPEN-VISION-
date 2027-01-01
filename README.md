@@ -1,5 +1,5 @@
 OPEN VISION
-
+screenshots/Screenshot_20270101_171503_Chrome.jpg
 An experimental open-source AI assistant platform powered by local AI.
 
 OPEN VISION is a community-oriented project built to make AI experimentation and access more open. It includes NOVA, a locally hosted AI assistant designed to run using a local language model.
