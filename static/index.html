@@ -1,1 +1,73 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06101c">
+<title>OPEN VISION — Collective Intelligence</title>
+<style>
+:root{--bg:#050b14;--panel:rgba(8,22,37,.78);--line:rgba(70,213,232,.19);--cyan:#50e8ed;--blue:#4b9cff;--teal:#24c9b4;--muted:#89a8ba;--white:#e8fbff;--glow:0 0 28px rgba(44,220,230,.14)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#0b2940 0,#06111e 38%,#030811 100%);color:var(--white);font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.19;background-image:linear-gradient(rgba(70,213,232,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(70,213,232,.08) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh;position:relative}
+.sidebar{border-right:1px solid var(--line);background:rgba(3,12,22,.8);padding:25px 17px;display:flex;flex-direction:column;gap:26px;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 7px}.brandmark{width:42px;height:42px;border:1px solid #43dce5;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-size:23px;box-shadow:var(--glow);background:linear-gradient(145deg,rgba(55,227,232,.15),rgba(38,112,170,.06))}.brand strong{letter-spacing:.16em;font-size:14px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.22em;margin-top:3px}
+.navlabel{color:#527587;font-size:10px;letter-spacing:.2em;padding:0 11px}.nav{display:grid;gap:7px}.nav button{border:1px solid transparent;background:transparent;color:#9ab5c4;text-align:left;padding:12px 13px;border-radius:11px;cursor:pointer;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{color:var(--cyan);border-color:var(--line);background:rgba(47,196,211,.08)}.nav i{font-style:normal;width:18px;text-align:center;font-size:17px}
+.sidebottom{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(13,35,51,.55)}.live{display:flex;align-items:center;gap:8px;color:#a9c5d1;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:#37e2a8;box-shadow:0 0 12px #37e2a8}.sidebottom p{font-size:11px;color:#66899b;margin:9px 0 0}
+main{padding:27px clamp(18px,4vw,55px) 50px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:.24em}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:#9fc1cf;font-size:11px;background:rgba(10,30,44,.55)}.pill b{color:#52e5b7;font-weight:600}
+.hero{border:1px solid rgba(72,219,230,.25);border-radius:22px;min-height:350px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 72% 48%,rgba(13,118,151,.28),transparent 43%),linear-gradient(110deg,rgba(7,25,41,.98),rgba(5,15,28,.86));box-shadow:var(--glow);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:clamp(25px,5vw,58px);gap:20px}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,rgba(72,220,235,.08) 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,rgba(72,220,235,.06) 50%,transparent 50.2%);background-size:80px 80px;opacity:.35;pointer-events:none}
+.hero h1{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.045em;margin:13px 0 17px;max-width:620px}.hero h1 span{color:var(--cyan);text-shadow:0 0 25px rgba(80,232,237,.35)}.hero p{color:#9db9c8;max-width:510px;margin:0 0 23px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid rgba(80,232,237,.5);background:linear-gradient(120deg,rgba(35,179,192,.22),rgba(47,126,199,.2));color:#dfffff;border-radius:10px;padding:11px 16px;cursor:pointer;font-weight:600;font-size:12px;letter-spacing:.04em}.btn.secondary{border-color:var(--line);background:rgba(8,25,40,.6);color:#9cb8c7}
+.holo{height:270px;position:relative;display:grid;place-items:center;isolation:isolate}.orb{width:min(245px,65vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(78,226,236,.55);position:relative;box-shadow:0 0 35px rgba(46,207,223,.12),inset 0 0 35px rgba(46,207,223,.12);background:radial-gradient(circle,rgba(45,206,217,.16),rgba(5,22,38,.1) 60%,transparent 70%);animation:pulse 5s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:12%;border:1px dashed rgba(74,218,231,.5);border-radius:50%;transform:rotateX(68deg) rotateZ(25deg);animation:spin 18s linear infinite}.orb:after{inset:0;border-style:solid;border-color:rgba(69,155,255,.45);transform:rotateX(72deg) rotateZ(-25deg);animation-direction:reverse;animation-duration:24s}.core{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle,#a9ffff 0,#39d7e2 8%,rgba(26,128,178,.3) 40%,transparent 72%);filter:drop-shadow(0 0 22px #43dce5);animation:pulse 3s infinite}.ring{position:absolute;width:110%;height:37%;border:1px solid rgba(79,228,238,.4);border-radius:50%;transform:rotate(-24deg)}.ring.r2{transform:rotate(62deg);width:120%;height:28%;border-color:rgba(76,153,255,.4)}.orbtext{position:absolute;bottom:3px;color:#71dce4;font-size:9px;letter-spacing:.3em}
+@keyframes spin{to{transform:rotateX(68deg) rotateZ(385deg)}}@keyframes pulse{50%{filter:brightness(1.35);opacity:.78}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:17px 0}.stat,.panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(10,29,45,.83),rgba(5,16,28,.76));border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.12)}.stat{padding:17px}.stat label{color:#7697a8;font-size:10px;letter-spacing:.15em}.stat strong{display:block;font-size:27px;margin-top:7px;letter-spacing:-.04em}.stat small{color:#58cbd4;font-size:10px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.panel{padding:20px}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.panelhead h2{font-size:13px;letter-spacing:.13em;margin:0}.panelhead span{color:#6f95a8;font-size:10px}
+.chatlog{height:260px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px 2px}.bubble{max-width:88%;padding:11px 13px;border-radius:12px;font-size:13px;color:#c5dce6;background:rgba(30,65,83,.42);border:1px solid rgba(78,180,195,.13);white-space:pre-wrap}.bubble.user{align-self:flex-end;background:rgba(33,126,160,.19);border-color:rgba(73,208,220,.22);color:#e2fcff}.bubble .who{font-size:9px;letter-spacing:.14em;color:var(--cyan);display:block;margin-bottom:4px}.composer{display:flex;gap:8px;margin-top:13px}.composer input{min-width:0;flex:1;background:rgba(1,10,18,.75);border:1px solid var(--line);border-radius:10px;padding:12px;color:white;outline:none}.composer input:focus{border-color:#43dbe4;box-shadow:0 0 0 3px rgba(67,219,228,.08)}
+.node{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(72,180,195,.1);gap:10px}.node:last-child{border:0}.node strong{display:block;font-size:12px}.node small{color:#7798a8;font-size:10px}.status{font-size:10px;color:#55dfb4}.empty{color:#7896a7;font-size:12px;padding:20px 0}.footer{color:#527487;font-size:10px;text-align:center;margin-top:24px;letter-spacing:.1em}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:relative;padding:13px 15px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0}.navlabel,.sidebottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.hero{grid-template-columns:1fr}.holo{height:210px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:430px){main{padding:18px 13px 35px}.topbar{align-items:flex-start}.pill{font-size:9px}.hero{padding:24px 19px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}}
+</style></head>
+<body><div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">⌬</div><div><strong>OPEN VISION</strong><small>COLLECTIVE INTELLIGENCE</small></div></div>
+ <div class="navlabel">PLATFORM</div>
+ <nav class="nav">
+  <button class="active" data-view="overview"><i>⌂</i> Overview</button>
+  <button data-view="nova"><i>◈</i> NOVA AI</button>
+  <button data-view="network"><i>⌘</i> Node network</button>
+  <button data-view="knowledge"><i>⌬</i> Knowledge core</button>
+ </nav>
+ <div class="sidebottom"><div class="live"><span class="dot"></span> PLATFORM CONNECTION</div><p>Local-first intelligence. Shared by choice.</p></div>
+</aside>
+<main>
+ <header class="topbar"><div><div class="eyebrow">OPEN VISION / SYSTEM CONSOLE</div><div style="font-size:12px;color:#8ba9b9;margin-top:4px">A distributed intelligence experiment</div></div><div class="topright"><div class="pill"><b>●</b> API <span id="apiState">CHECKING</span></div><div class="pill">BUILD 0.1.0</div></div></header>
+ <section class="hero">
+  <div><div class="eyebrow">WELCOME TO OPEN VISION</div><h1>Intelligence,<br><span>without boundaries.</span></h1><p>A connected ecosystem of independent devices, local AI and community-approved knowledge. Explore the network. Meet NOVA.</p><div class="actions"><button class="btn" onclick="showView('nova')">OPEN NOVA&nbsp; ↗</button><button class="btn secondary" onclick="showView('network')">EXPLORE NETWORK</button></div></div>
+  <div class="holo"><div class="orb"><div class="core"></div><div class="ring"></div><div class="ring r2"></div></div><div class="orbtext">NOVA / INTELLIGENCE CORE</div></div>
+ </section>
+ <section class="stats">
+  <div class="stat"><label>REGISTERED NODES</label><strong id="nodeCount">—</strong><small>NETWORK DEVICES</small></div>
+  <div class="stat"><label>SHARED KNOWLEDGE</label><strong id="knowledgeCount">—</strong><small>APPROVED ENTRIES</small></div>
+  <div class="stat"><label>FEEDBACK RECORDS</label><strong id="feedbackCount">—</strong><small>LEARNING SIGNALS</small></div>
+  <div class="stat"><label>AI ENGINE</label><strong style="font-size:20px">NOVA</strong><small>LOCAL MODEL · TAB S7</small></div>
+ </section>
+ <section class="grid">
+  <div class="panel" id="chatPanel"><div class="panelhead"><h2>◈ &nbsp; NOVA / CONVERSATION</h2><span>LOCAL AI GATEWAY</span></div>
+   <div class="chatlog" id="chatlog"><div class="bubble"><span class="who">NOVA</span>Welcome to OPEN VISION. I'm NOVA, the local intelligence engine. Send a message to begin.</div></div>
+   <form class="composer" id="chatForm"><input id="message" autocomplete="off" placeholder="Message NOVA..." required><button class="btn" id="sendBtn">SEND ↗</button></form>
+   <div id="chatHint" style="color:#65899a;font-size:10px;margin-top:9px">Chat gateway must be configured on the OPEN VISION server.</div>
+  </div>
+  <div class="panel"><div class="panelhead"><h2>⌘ &nbsp; CONNECTED NODES</h2><span id="nodeUpdated">LIVE STATUS</span></div><div id="nodes"><div class="empty">Loading registered devices…</div></div></div>
+ </section>
+ <div class="footer">OPEN VISION © 2027 &nbsp;·&nbsp; OPEN SOURCE / LOCAL-FIRST / COMMUNITY-DRIVEN</div>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+function showView(view){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='nova')$('message').focus();if(view==='network')$('nodes').scrollIntoView({behavior:'smooth',block:'center'});if(view==='knowledge')alert('Knowledge Core is available through the OPEN VISION API. A dedicated view is coming next.');if(view==='overview')window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+async function getJSON(path){const r=await fetch(path);if(!r.ok)throw Error(path+' '+r.status);return r.json()}
+async function refresh(){try{const [s,n,k,f]=await Promise.all([getJSON('/api/status'),getJSON('/api/nodes'),getJSON('/api/knowledge'),getJSON('/api/feedback')]);$('apiState').textContent='ONLINE';$('nodeCount').textContent=Array.isArray(n)?n.length:(n.nodes||[]).length;$('knowledgeCount').textContent=Array.isArray(k)?k.length:(k.knowledge||[]).length;$('feedbackCount').textContent=Array.isArray(f)?f.length:(f.feedback||[]).length;const nodes=Array.isArray(n)?n:(n.nodes||[]);$('nodes').innerHTML=nodes.length?nodes.map(x=>`<div class="node"><div><strong>${esc(x.name||x.id||'Unnamed node')}</strong><small>${esc(x.device||'Device')} · ${esc(x.id||'')}</small></div><span class="status">● REGISTERED</span></div>`).join(''):'<div class="empty">No nodes registered yet.</div>';$('nodeUpdated').textContent='UPDATED JUST NOW'}catch(e){$('apiState').textContent='OFFLINE';$('nodes').innerHTML='<div class="empty">Cannot reach the platform API. Check that the Pi server is running.</div>';}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addBubble(who,text,cls){const d=document.createElement('div');d.className='bubble '+(cls||'');const label=document.createElement('span');label.className='who';label.textContent=who;d.append(label,document.createTextNode(text));$('chatlog').append(d);$('chatlog').scrollTop=$('chatlog').scrollHeight;return d}
+$('chatForm').addEventListener('submit',async e=>{e.preventDefault();const message=$('message').value.trim();if(!message)return;$('message').value='';addBubble('YOU',message,'user');const pending=addBubble('NOVA','Thinking…');$('sendBtn').disabled=true;try{const r=await fetch('/api/nova/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});if(!r.ok)throw Error('NOVA gateway is not connected yet ('+r.status+').');const data=await r.json();pending.lastChild.textContent=data.reply||data.response||'NOVA returned an empty response.';}catch(err){pending.lastChild.textContent=err.message+' The interface is ready; the secure NOVA gateway still needs to be connected.';}finally{$('sendBtn').disabled=false;$('message').focus();}});
+refresh();setInterval(refresh,7000);
+</script></body></html>
