@@ -131,7 +131,7 @@ These are planned features, not claims about current functionality.
 
 License
 
-No open-source license has been selected yet. Until a license is added, standard copyright restrictions apply.
+standard MIT license 
 
 Project Vision
 
