@@ -38,6 +38,12 @@ OPEN-VISION/
 
 The database and AI model files are intentionally excluded from the public repository.
 
+🌐 Live Demo
+
+Try OPEN VISION here:
+
+https://rolls-brook-ventures-collar.trycloudflare.com
+
 Requirements
 
 - Python 3
