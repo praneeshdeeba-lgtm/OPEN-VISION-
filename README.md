@@ -41,7 +41,7 @@ The database and AI model files are intentionally excluded from the public repos
 
 Try OPEN VISION here:
 
-https://rolls-brook-ventures-collar.trycloudflare.com
+https://hundreds-ultimate-quebec-acquisitions.trycloudflare.com
 
 Requirements
 
